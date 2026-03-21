@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const _email = emailInput.value.trim();
       const _password = passwordInput.value.trim();
       location.href = `uid-reader.html?email=${encodeURIComponent(
-        _email
+        _email,
       )}&password=${encodeURIComponent(_password)}`;
     });
     userLogin();
@@ -90,14 +90,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       const _email = emailInput.value.trim();
       const _password = passwordInput.value.trim();
       window.location.href = `teacher-card-tie.html?email=${encodeURIComponent(
-        _email
+        _email,
       )}&password=${encodeURIComponent(_password)}`;
     });
     userLogin();
   });
   // スキャン状態のタイムアウト
-  const SCAN_TIMEOUT = 5000;
-  const ERROR_TIMEOUT = 1000;
+  const SCAN_TIMEOUT = 2000;
+  const ERROR_TIMEOUT = 5000;
 
   // 自動的にNFCスキャンを開始しないでおこう
   startNfcScan();
@@ -219,7 +219,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const data = await doPost(ATTENDANCE_TOGGLE_API_ENDPOINT, { cardId });
       if (data.success) {
         const action = data.type === "ENTRY" ? "入室" : "退室";
-        if (!!data.student) {
+        if (data.student) {
           updateStatus(
             `<h2>${data.student.name}さん</h2>
                   <p>${action}を記録しました</p>
@@ -229,7 +229,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                       ? '<p class="warning-text">メール通知の送信に失敗しました</p>'
                       : ""
                   }`,
-            "success"
+            "success",
           );
         } else {
           // write teacher attendance logic here!!
@@ -237,7 +237,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             `<h2>${data.user.name}さん</h2>
                   <p>${action}を記録しました</p>
                   <p>${new Date().toLocaleTimeString()}</p>`,
-            "success"
+            "success",
           );
         }
 
