@@ -30,7 +30,7 @@ document.addEventListener(
       if (confirm("元の画面に戻りますか？")) {
         window.location.href = `index.html?email=${encodeURIComponent(
           email
-        )}&password=${encodeURIComponent(password)}}`;
+        )}&password=${encodeURIComponent(password)}`;
       }
     });
 

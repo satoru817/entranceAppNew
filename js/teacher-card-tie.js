@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               alert(`${email}にカードID:${serialNumber}が紐付けられました。`);
               window.location.href = `index.html?email=${encodeURIComponent(
                 email
-              )}&password=${encodeURIComponent(password)}}`;
+              )}&password=${encodeURIComponent(password)}`;
             } else {
               playSound(AUDIO.error);
               alert(
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (confirm("元の画面に戻りますか？")) {
       window.location.href = `index.html?email=${encodeURIComponent(
         email
-      )}&password=${encodeURIComponent(password)}}`;
+      )}&password=${encodeURIComponent(password)}`;
     }
   });
 });
